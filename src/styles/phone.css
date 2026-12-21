@@ -1,0 +1,96 @@
+/*
+  Phone mockup (iPhone 16 Pro Max proportions, screen aspect 0.4603).
+  Everything inside is sized in em, and 1em = 1% of the phone width, so the
+  whole mockup scales with its container. The screenshots cross-fade using
+  CSS only (no JavaScript). Hovering pauses the cycle.
+*/
+@keyframes cyc2 {
+  0% { opacity: 0 }
+  3.5% { opacity: 1 }
+  50% { opacity: 1 }
+  53.5% { opacity: 0 }
+  100% { opacity: 0 }
+}
+@keyframes cyc3 {
+  0% { opacity: 0 }
+  2.33% { opacity: 1 }
+  33.33% { opacity: 1 }
+  35.67% { opacity: 0 }
+  100% { opacity: 0 }
+}
+@keyframes cyc4 {
+  0% { opacity: 0 }
+  1.75% { opacity: 1 }
+  25% { opacity: 1 }
+  26.75% { opacity: 0 }
+  100% { opacity: 0 }
+}
+
+.pfw { container-type: inline-size; width: 100% }
+.pf {
+  position: relative; width: 100em; max-width: 100%; font-size: 1cqw;
+  background: #17131d; border-radius: 14em; padding: 3.2em;
+  box-shadow: 0 3em 6em -2em rgba(34, 20, 51, .4), inset 0 0 0 .4em #3b3546;
+}
+.scr { position: relative; aspect-ratio: 0.4603; border-radius: 11em; overflow: hidden; background: #fff }
+.isl {
+  position: absolute; top: 3em; left: 50%; transform: translateX(-50%);
+  width: 26em; height: 7em; border-radius: 4em; background: #0b0910; z-index: 4;
+}
+.sb {
+  position: absolute; top: 0; left: 0; right: 0; height: 8em;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1em 8em 0; z-index: 3; background: #fff; box-sizing: border-box;
+}
+.sb > span { font-size: 3.6em; font-weight: 700; color: #221433; line-height: 1 }
+.sb svg { height: 1em; width: auto; display: block }
+.shots { position: absolute; top: 8em; bottom: 7.4em; left: 0; right: 0; overflow: hidden }
+.shots img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: top center; opacity: 0; display: block;
+  animation-name: var(--kf); animation-duration: calc(var(--n) * var(--t));
+  animation-iteration-count: infinite;
+  animation-delay: calc(var(--i) * var(--t) + var(--s));
+  animation-timing-function: ease-in-out; animation-fill-mode: both;
+}
+.shots img:first-child { opacity: 1 }
+.hb {
+  position: absolute; bottom: 2.2em; left: 50%; transform: translateX(-50%);
+  width: 28em; height: 1.1em; border-radius: 1em; background: rgba(34, 20, 51, .32); z-index: 3;
+}
+.glare {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 38%);
+}
+.pfw:hover .shots img,
+.stage:hover .shots img,
+.stage:hover .lab span { animation-play-state: paused }
+
+/* Angled (3D) hero phone */
+.stage { perspective: 1700px; display: flex; justify-content: center; padding: 24px 0 8px; overflow: visible }
+.p3 {
+  --fs: 2.9px; font-size: var(--fs); width: 100em; position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(9deg) rotateY(-30deg) rotateZ(7deg); margin: 0 auto;
+}
+.p3 .pf { font-size: inherit }
+.p3 .edge { position: absolute; inset: 0; border-radius: 14em; background: #2a2533 }
+.p3 .sbtn { position: absolute; width: 1.2em; border-radius: .6em; background: #35303e }
+.gs {
+  position: absolute; left: 12%; right: 2%; bottom: -6em; height: 10em;
+  background: radial-gradient(ellipse at center, rgba(34, 20, 51, .32), rgba(34, 20, 51, 0) 70%);
+  filter: blur(1.5em); transform: translateZ(-9em) rotateX(-90deg) translateZ(0);
+}
+.lab { position: relative; height: 28px; margin-top: 20px; text-align: center }
+.lab span {
+  position: absolute; inset: 0; font-weight: 700; font-size: 16px; color: #221433; opacity: 0;
+  animation-name: cyc4; animation-duration: calc(4 * var(--t)); animation-iteration-count: infinite;
+  animation-delay: calc(var(--i) * var(--t) + var(--s)); animation-fill-mode: both;
+}
+.lab span:first-child { opacity: 1 }
+@media (max-width: 700px) { .p3 { --fs: 2.3px } }
+
+@media (prefers-reduced-motion: reduce) {
+  .shots img, .lab span { animation: none !important }
+  .shots img:not(:first-child), .lab span:not(:first-child) { opacity: 0 !important }
+}

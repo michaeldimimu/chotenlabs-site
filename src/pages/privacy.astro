@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Privacy Policy | ChotenLabs" description="How ChotenLabs collects, uses and protects your details when you visit this website, message us on WhatsApp or book a call.">
+  <header class="site-nav-header bg-white" style="padding:16px var(--px) 0">
+    <div class="wrap"><Nav /></div>
+  </header>
+  <main id="main" class="band bg-white">
+    <div class="wrap max-w-[720px]">
+      <h1 class="h1">Privacy Policy</h1>
+      <p class="mt-4 text-base text-muted">Last updated: December 2026</p>
+
+      <div class="mt-8 flex flex-col gap-6 text-lg">
+        <p>
+          {site.legalName} (RC {site.rc}), trading as {site.name}, runs this website. This page explains what personal information we collect, why, and what you can do about it. We follow the Nigeria Data Protection Act 2023.
+        </p>
+
+        <h2 class="mt-4 text-2xl font-bold">1. What we collect</h2>
+        <ul class="list-disc pl-6 flex flex-col gap-2">
+          <li><strong>What you send us.</strong> If you message us on WhatsApp, we receive your phone number, your WhatsApp name and whatever you write. If you book on our calendar, we receive the name, email, WhatsApp number and answers you enter.</li>
+          <li><strong>Automatic technical data.</strong> Our hosting provider may log basic details when you visit, such as your IP address, browser type and the pages you open.</li>
+        </ul>
+        <p>We do not ask for payment details, ID numbers or other sensitive information on this website. Please do not send them to us in messages.</p>
+
+        <h2 class="mt-4 text-2xl font-bold">2. How we collect it</h2>
+        <p>
+          You give it to us when you tap a WhatsApp button and send the message, or fill in the booking form on Calendly. Our server logs are collected automatically when you load a page. This site has no sign-up form, contact form or account system.
+        </p>
+
+        <h2 class="mt-4 text-2xl font-bold">3. Why we collect it</h2>
+        <ul class="list-disc pl-6 flex flex-col gap-2">
+          <li>To reply to you, send the checklist you asked for and arrange a free call.</li>
+          <li>To understand your business so we can tell you honestly whether and how we can help.</li>
+          <li>To keep the website running and secure.</li>
+          <li>To meet legal duties, for example tax or a lawful request from the authorities.</li>
+        </ul>
+        <p>We use your details for these reasons because you contacted us and asked for them, or because the law requires it. We do not sell your details.</p>
+
+        <h2 class="mt-4 text-2xl font-bold">4. Where it is stored and who sees it</h2>
+        <p>
+          Your messages and booking details are kept on the phones and business tools that we use to run ChotenLabs. We take reasonable steps to protect them, such as passcodes and limiting who can see them. No system is completely secure, and we cannot promise that it is.
+        </p>
+        <p>We share your details only with the services we need to work with you:</p>
+        <ul class="list-disc pl-6 flex flex-col gap-2">
+          <li><strong>WhatsApp</strong> (Meta), which carries our messages.</li>
+          <li><strong>Calendly</strong>, which handles calendar bookings.</li>
+          <li><strong>Cloudflare</strong>, which hosts this website.</li>
+        </ul>
+        <p>
+          These companies may process data outside Nigeria and have their own privacy policies. We may also share information if the law or a court requires us to, or to protect our legal rights.
+        </p>
+
+        <h2 class="mt-4 text-2xl font-bold">5. How we contact you</h2>
+        <p>
+          We contact you on the channel you used to reach us, usually WhatsApp or email, to answer your request, follow up on a call and, if you agree, send occasional tips. You can tell us to stop at any time and we will.
+        </p>
+
+        <h2 class="mt-4 text-2xl font-bold">6. Cookies and tracking</h2>
+        <p>
+          This website does not set advertising or tracking cookies, and fonts and images are served from the site itself. WhatsApp and Calendly are other companies' services and may set their own cookies once you open them. If we add website analytics later, we will say so on this page.
+        </p>
+
+        <h2 class="mt-4 text-2xl font-bold">7. How long we keep it</h2>
+        <p>
+          We keep your details only as long as we need them for the reasons above, or as long as the law requires. If you do not become a client and stop replying, we delete your details within a reasonable time. If we work together, we keep project and invoice records for as long as the law and our business need them.
+        </p>
+
+        <h2 class="mt-4 text-2xl font-bold">8. Your rights and choices</h2>
+        <p>You can ask us to:</p>
+        <ul class="list-disc pl-6 flex flex-col gap-2">
+          <li>tell you what details we hold about you and give you a copy,</li>
+          <li>correct details that are wrong,</li>
+          <li>delete your details, or stop using them,</li>
+          <li>stop sending you messages, or withdraw your consent where we rely on it.</li>
+        </ul>
+        <p>
+          Email <a href={`mailto:${site.email}`}>{site.email}</a> or message us on <a href={site.whatsappUrl}>WhatsApp ({site.whatsappDisplay})</a> and we will reply as soon as we can. If you are not happy with how we handle your data, you can also complain to the Nigeria Data Protection Commission.
+        </p>
+
+        <h2 class="mt-4 text-2xl font-bold">9. Children</h2>
+        <p>This website is for business owners and organisations. It is not aimed at children, and we do not knowingly collect their details.</p>
+
+        <h2 class="mt-4 text-2xl font-bold">10. Changes to this policy</h2>
+        <p>
+          We may update this policy from time to time. The date at the top shows when it last changed. If we make a big change, we will tell people we are in contact with.
+        </p>
+
+        <h2 class="mt-4 text-2xl font-bold">11. Contact us</h2>
+        <p>
+          {site.legalName} (RC {site.rc})<br />
+          Email: <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          WhatsApp: <a href={site.whatsappUrl}>{site.whatsappDisplay}</a>
+        </p>
+      </div>
+    </div>
+  </main>
+</Base>

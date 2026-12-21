@@ -1,0 +1,31 @@
+---
+/** Angled 3D phone with a label that follows the cycling screenshot. */
+import PhoneBody from './PhoneBody.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  shots: { img: ImageMetadata; label: string }[];
+  t?: number;
+  s?: number;
+}
+const { shots, t = 3.4, s = -0.6 } = Astro.props;
+const edges = Array.from({ length: 16 }, (_, i) => ({
+  z: ((i + 1) * 0.55).toFixed(2),
+  light: i < 3,
+}));
+const describe = `Crest portal screens: ${shots.map((x) => x.label).join(', ')}`;
+---
+
+<div class="stage" role="img" aria-label={describe}>
+  <div class="p3">
+    <div class="gs"></div>
+    {edges.map((e) => <div class="edge" style={`transform:translateZ(-${e.z}em);${e.light ? 'background:#322d3b;' : ''}`}></div>)}
+    <div class="sbtn" style="right:-1.4em;top:30em;height:14em;transform:translateZ(-4em)"></div>
+    <div class="sbtn" style="left:-1.4em;top:24em;height:8em;transform:translateZ(-4em)"></div>
+    <div class="sbtn" style="left:-1.4em;top:36em;height:12em;transform:translateZ(-4em)"></div>
+    <PhoneBody shots={shots.map((x) => x.img)} t={t} s={s} width={720} eager />
+  </div>
+</div>
+<div class="lab" aria-hidden="true">
+  {shots.map((x, i) => <span style={`--i:${i};--t:${t}s;--s:${s}s`}>{x.label}</span>)}
+</div>

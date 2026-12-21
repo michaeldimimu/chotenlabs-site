@@ -1,0 +1,260 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Arrow from '../components/Arrow.astro';
+import HeroVideo from '../components/HeroVideo.astro';
+import Phone from '../components/Phone.astro';
+import FinalCta from '../components/FinalCta.astro';
+import crestLogo from '../assets/logos/crest.png';
+import michael from '../assets/photos/michael.jpg';
+import { heroShots, stats } from '../data/crest';
+import { site } from '../data/site';
+
+const stakes = [
+  'Late nights',
+  'Missed opportunities',
+  'Competitors who move faster',
+  'A business that cannot run without you',
+];
+const steps = [
+  { n: '1', title: 'Talk', text: 'A free call about your business, so we understand how you work today.' },
+  { n: '2', title: 'Plan', text: 'We map where your time goes and what to build first.' },
+  { n: '3', title: 'Build and improve', text: 'We set it up, you give feedback, and we keep refining it.' },
+];
+const offers = [
+  { label: 'Consultancy', title: 'Find the busywork', text: 'A free first call, then a clear plan and quote for where your time is going.' },
+  { label: 'Custom internal tools', title: 'Tools built around you', text: 'Software that fits how you already work.' },
+  { label: 'Websites', title: 'A website that works while you work', text: 'A site that answers questions and brings in customers.' },
+  { label: 'Maintenance', title: 'We keep it running', text: 'Updates, fixes and support, so you never have to think about it.' },
+];
+const worries = [
+  { q: 'It will cost too much', a: 'A free first call, and a clear quote before we start. No surprises.' },
+  { q: "What if it doesn't work?", a: 'We build around how you already work, then refine it with your feedback until it fits.' },
+  { q: 'It will be stressful', a: 'We handle the setup and the upkeep. You give us feedback.' },
+  { q: 'Will my team use it?', a: 'It is built around how they already work, so there is very little to learn.' },
+];
+const wins = [
+  'A business that runs without you doing every task.',
+  'Time for family, rest or your next big idea.',
+  'Confidence that nothing is slipping through.',
+];
+---
+
+<Base title="ChotenLabs: Stop doing by hand what software can do for you">
+  <header class="site-nav-header bg-white" style="padding:16px var(--px) 0">
+    <div class="wrap"><Nav current="home" /></div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="bg-white" style="padding:48px var(--px) 80px">
+      <div class="wrap flex flex-wrap items-center gap-x-20 gap-y-12">
+        <div class="min-w-0 flex-[1_1_520px]">
+          <h1 class="h1 max-w-[740px]">Stop doing by hand what software can do for you.</h1>
+          <p class="lead mt-6 max-w-[540px]">
+            Custom tools for small and medium businesses, built around your way of working, not the other way round.
+          </p>
+          <div class="mt-8 flex flex-col items-start gap-6">
+            <a href={site.whatsappBookingUrl} class="btn btn-primary">Book a free call <Arrow /></a>
+            <p class="-mt-2 text-base text-muted">
+              Opens WhatsApp.{' '}
+              <a href={site.calendlyUrl} target="_blank" rel="noopener" class="font-bold">Prefer a calendar? Pick a time.</a>
+            </p>
+            <a href="#guide" class="text-base font-bold leading-snug">Or get the free guide: 10 jobs your business should not be doing manually</a>
+          </div>
+          <div class="mt-12 flex max-w-[520px] items-center gap-4 border-t border-edge pt-6">
+            <Image src={crestLogo} alt="Crest International Schools logo" height={128} class="block h-16 w-auto flex-none" />
+            <p class="text-base leading-normal">We took Crest International Schools from paper to phones. 33 teachers use it today.</p>
+          </div>
+        </div>
+        <HeroVideo />
+      </div>
+    </section>
+
+    <!-- Stakes -->
+    <section class="band bg-ink text-white">
+      <div class="wrap flex flex-wrap gap-x-20 gap-y-12">
+        <div class="min-w-0 flex-[1_1_360px]">
+          <h2 class="h2 text-white">What happens when busywork wins</h2>
+          <p class="lead mt-6 max-w-[440px] !text-mist">Every hour of busywork is an hour you are not growing, resting or living.</p>
+        </div>
+        <ul class="m-0 flex min-w-0 flex-[1_1_480px] list-none flex-col p-0">
+          {stakes.map((s) => <li class="border-t border-white/20 py-6 text-2xl font-bold text-white">{s}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="band bg-white">
+      <div class="wrap flex flex-wrap items-center gap-x-20 gap-y-12">
+        <Image
+          src={michael}
+          alt="Michael, founder of ChotenLabs"
+          width={800}
+          quality={80}
+          class="block aspect-[4/5] w-full min-w-[260px] flex-[0_1_400px] rounded-3xl object-cover object-top"
+        />
+        <div class="min-w-0 flex-[1_1_480px]">
+          <h2 class="max-w-[640px] text-3xl font-bold leading-tight tracking-[-0.01em]">
+            You started a business to get freedom. Somewhere along the way, it started running you.
+          </h2>
+          <p class="lead mt-6 max-w-[600px]">
+            <span class="font-bold text-ink">I'm Michael, founder of ChotenLabs.</span>{' '}
+            I left medical school to build software, and now I build tools that take manual work off your plate, so you can focus on what grows your business.
+          </p>
+          <p class="mt-6 max-w-[600px] text-lg">
+            We built a school portal for Crest International Schools: 262 students and 33 teachers, with results, attendance and fees in one place.
+          </p>
+          <a href="/work/crest" class="mt-4 inline-flex items-center gap-2 text-lg font-bold">Read the full case study <Arrow /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plan -->
+    <section id="how" class="band bg-tint">
+      <div class="wrap">
+        <h2 class="h2">The Time-Back Plan</h2>
+        <p class="lead mt-4">Three simple steps. You do very little.</p>
+        <ol class="m-0 mt-12 flex list-none flex-wrap gap-12 p-0">
+          {
+            steps.map((s) => (
+              <li class="min-w-0 flex-[1_1_260px]">
+                <div class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink text-xl font-bold" aria-hidden="true">{s.n}</div>
+                <h3 class="mt-6 text-2xl font-bold">{s.title}</h3>
+                <p class="mt-2 max-w-[340px] text-muted">{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <a href={site.whatsappBookingUrl} class="btn btn-primary mt-12">Book a free call <Arrow /></a>
+      </div>
+    </section>
+
+    <!-- What we do -->
+    <section id="what" class="band bg-white">
+      <div class="wrap">
+        <h2 class="h2 max-w-[640px]">Four ways we give you your time back</h2>
+        <div class="mt-12 flex flex-wrap gap-x-20 gap-y-12">
+          {
+            offers.map((o) => (
+              <div class="min-w-0 flex-[1_1_440px] border-t-2 border-ink pt-6">
+                <p class="eyebrow">{o.label}</p>
+                <h3 class="mt-2 text-2xl font-bold">{o.title}</h3>
+                <p class="mt-2 max-w-[460px] text-muted">{o.text}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="mt-12 max-w-[760px] text-muted">
+          <span class="font-bold text-ink">Ideas for what we can build:</span>{' '}
+          record keeping, order tracking, scheduling, approvals, reports, applications and screening.
+        </p>
+      </div>
+    </section>
+
+    <!-- Case study teaser -->
+    <section id="work" class="band bg-tint">
+      <div class="wrap flex flex-wrap items-center gap-x-20 gap-y-12">
+        <div class="mx-auto w-full min-w-[230px] flex-[0_1_290px]">
+          <Phone shots={heroShots.map((s) => s.img)} t={3.4} s={-0.6} label="Screens from the Crest portal: student data, results, attendance and fees" width={540} />
+        </div>
+        <div class="min-w-0 flex-[1_1_480px]">
+          <p class="eyebrow">Case study: Crest International Schools</p>
+          <h2 class="h2 mt-2 max-w-[640px]">From paper and a locked computer lab to one school portal</h2>
+          <p class="lead mt-6 max-w-[600px]">
+            Crest kept results on paper, then moved to an offline system that only worked from one computer lab. We built one portal around how Crest already works. It now covers student data, results, attendance and fees, and teachers use it from their phones.
+          </p>
+          <dl class="m-0 mt-8 flex flex-wrap gap-x-12 gap-y-6">
+            {
+              stats.map((x) => (
+                <div>
+                  <dd class="m-0 text-[clamp(44px,6vw,55px)] font-bold leading-none tracking-[-0.02em]">{x.n}</dd>
+                  <dt class="mt-2 max-w-[150px] text-base text-muted">{x.label}</dt>
+                </div>
+              ))
+            }
+          </dl>
+          <div class="mt-8 max-w-[520px] border-t border-line pt-6">
+            <p class="text-2xl font-bold">Report sheets: 5 to 7 days down to 1 to 2.</p>
+            <p class="mt-2 text-base text-muted">As reported by Crest's admin, December 2026.</p>
+          </div>
+          <div class="mt-6 max-w-[520px]">
+            <p class="text-xl font-bold leading-snug">16 of 17 teachers say it is much better than the old way.</p>
+            <p class="mt-2 text-base text-muted">Crest teacher survey, December 2026.</p>
+          </div>
+          <a href="/work/crest" class="mt-6 inline-flex items-center gap-2 text-lg font-bold">Read the full case study <Arrow /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Worries -->
+    <section class="band bg-white">
+      <div class="wrap">
+        <h2 class="h2">Worried about something?</h2>
+        <div class="mt-12 flex flex-wrap gap-x-20 gap-y-12">
+          {
+            worries.map((w) => (
+              <div class="min-w-0 flex-[1_1_440px] border-t border-line pt-6">
+                <h3 class="text-2xl font-bold">{w.q}</h3>
+                <p class="mt-2 max-w-[460px] text-muted">{w.a}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Success -->
+    <section class="band bg-tint">
+      <div class="wrap flex flex-wrap items-center gap-x-20 gap-y-12">
+        <div class="min-w-0 flex-[1_1_400px]">
+          <h2 class="h2 max-w-[520px]">Picture your business running smoothly</h2>
+          <p class="mt-6 max-w-[460px] text-2xl font-bold leading-tight">From overwhelmed owner to owner in control.</p>
+        </div>
+        <ul class="m-0 flex min-w-0 flex-[1_1_440px] list-none flex-col p-0">
+          {
+            wins.map((w) => (
+              <li class="flex items-start gap-4 border-t border-line py-6">
+                <svg class="mt-0.5 flex-none" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#221433" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                <p class="text-xl">{w}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Free guide -->
+    <section id="guide" class="band bg-white">
+      <div class="wrap flex flex-wrap items-center gap-x-20 gap-y-12 rounded-3xl border border-edge bg-tint p-6 min-[700px]:p-12">
+        <div class="min-w-0 flex-[1_1_400px]">
+          <p class="eyebrow">Free one-page checklist</p>
+          <h2 class="mt-2 max-w-[520px] text-3xl font-bold leading-tight tracking-[-0.01em]">10 jobs your business should not be doing manually</h2>
+          <p class="mt-4 max-w-[460px] text-muted">Tick what applies and see how much of your week is busywork. It takes five minutes.</p>
+        </div>
+        <div class="min-w-0 flex-[1_1_360px]">
+          <a href={site.whatsappChecklistUrl} class="btn btn-primary">
+            Send me the checklist on WhatsApp
+            <Arrow />
+          </a>
+          <p class="mt-4 max-w-[380px] text-sm text-muted">
+            Opens WhatsApp with a message ready to send. We reply with the checklist. <a href="/privacy" class="underline">Privacy</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <FinalCta
+    heading="Ready to get your time back?"
+    text="Let's find the work you can stop doing by hand."
+    showMark
+    footerLinks={[
+      { label: 'What we do', href: '#what' },
+      { label: 'Our work', href: '#work' },
+      { label: 'How we work', href: '#how' },
+      { label: 'About', href: '#about' },
+    ]}
+  />
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+---
+
+<Base title="Page not found | ChotenLabs">
+  <header class="site-nav-header bg-white" style="padding:16px var(--px) 0">
+    <div class="wrap"><Nav /></div>
+  </header>
+  <main id="main" class="band bg-white">
+    <div class="wrap">
+      <h1 class="h1">That page does not exist.</h1>
+      <p class="lead mt-4">It may have moved. Head back to the home page.</p>
+      <a href="/" class="btn btn-primary mt-8">Go to the home page</a>
+    </div>
+  </main>
+</Base>

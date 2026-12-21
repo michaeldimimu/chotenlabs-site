@@ -1,0 +1,20 @@
+---
+/** Head-on phone that cycles through screenshots. */
+import PhoneBody from './PhoneBody.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  shots: ImageMetadata[];
+  /** Describes the screens for screen readers. */
+  label: string;
+  t?: number;
+  s?: number;
+  width?: number;
+  eager?: boolean;
+}
+const { label, ...rest } = Astro.props;
+---
+
+<div class="pfw" role="img" aria-label={label}>
+  <PhoneBody {...rest} />
+</div>

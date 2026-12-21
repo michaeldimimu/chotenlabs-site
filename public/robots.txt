@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chotenlabs.com/sitemap-index.xml

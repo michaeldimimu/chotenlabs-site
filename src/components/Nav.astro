@@ -1,0 +1,130 @@
+---
+import logo from "../assets/logos/chotenlabs-dark.svg";
+import { site } from "../data/site";
+
+interface Props {
+  /** Which page is open, so its link can be shown in bold. */
+  current?: "home" | "work";
+}
+const { current = "home" } = Astro.props;
+const links = [
+  { label: "What we do", href: "/#what", id: "what" },
+  { label: "Our work", href: "/#work", id: "work" },
+  { label: "How we work", href: "/#how", id: "how" },
+  { label: "About", href: "/#about", id: "about" },
+];
+---
+
+<nav
+  class="flex min-h-[72px] items-center justify-between gap-6"
+  aria-label="Main"
+>
+  <a href="/" class="block" aria-label="ChotenLabs home">
+    <img
+      src={logo.src}
+      alt="ChotenLabs"
+      width="165"
+      height="24"
+      class="block h-7 w-auto max-[700px]:h-[22px]"
+    />
+  </a>
+  <ul class="nav-links m-0 flex list-none gap-8 p-0">
+    {links.map((l) => (
+      <li>
+        <a
+          href={l.href}
+          class:list={[
+            "text-base text-ink no-underline hover:text-brand",
+            current === "work" && l.id === "work" && "font-bold",
+          ]}
+          aria-current={
+            current === "work" && l.id === "work" ? "page" : undefined
+          }
+        >
+          {l.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <a
+    href={site.whatsappBookingUrl}
+    class="btn btn-primary btn-sm whitespace-nowrap !shadow-none max-[700px]:!px-3.5"
+  >
+    Book a free call
+  </a>
+</nav>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-nav-header");
+
+  if (header) {
+    let lastScrollY = window.scrollY;
+    let accumulatedScroll = 0;
+    let scrollDirection = 0;
+    let animationFramePending = false;
+
+    const showHeader = () => {
+      header.removeAttribute("data-hidden");
+      accumulatedScroll = 0;
+      scrollDirection = 0;
+    };
+
+    const updateHeader = () => {
+      const currentScrollY = window.scrollY;
+      const delta = currentScrollY - lastScrollY;
+
+      if (currentScrollY <= header.offsetHeight) {
+        showHeader();
+      } else if (delta !== 0) {
+        const nextDirection = Math.sign(delta);
+
+        if (nextDirection !== scrollDirection) {
+          accumulatedScroll = 0;
+          scrollDirection = nextDirection;
+        }
+
+        accumulatedScroll += delta;
+
+        if (Math.abs(accumulatedScroll) >= 10) {
+          header.dataset.hidden = accumulatedScroll > 0 ? "true" : "false";
+          accumulatedScroll = 0;
+        }
+      }
+
+      lastScrollY = currentScrollY;
+      animationFramePending = false;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!animationFramePending) {
+          animationFramePending = true;
+          window.requestAnimationFrame(updateHeader);
+        }
+      },
+      { passive: true },
+    );
+
+    header.addEventListener("focusin", showHeader);
+  }
+</script>
+
+<style is:global>
+  .site-nav-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    transition: transform 180ms ease;
+  }
+
+  .site-nav-header[data-hidden="true"] {
+    transform: translateY(-100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav-header {
+      transition: none;
+    }
+  }
+</style>

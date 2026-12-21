@@ -1,0 +1,221 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Arrow from '../../components/Arrow.astro';
+import Phone from '../../components/Phone.astro';
+import PhoneTilt from '../../components/PhoneTilt.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import crestLogo from '../../assets/logos/crest.png';
+import { site } from '../../data/site';
+import { heroShots, modules, glance, process, beforeAfter, adminChanges, stats, quote, survey } from '../../data/crest';
+---
+
+<Base
+  title="Crest International Schools case study | ChotenLabs"
+  description="How we took Crest International Schools from paper and a locked computer lab to one school portal for student data, results, attendance and fees."
+>
+  <header class="site-nav-header bg-white" style="padding:16px var(--px) 0">
+    <div class="wrap"><Nav current="work" /></div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="bg-white" style="padding:48px var(--px) 80px">
+      <div class="wrap flex flex-wrap items-center gap-x-20 gap-y-12">
+        <div class="min-w-0 flex-[1_1_520px]">
+          
+          <div class="flex items-center gap-3">
+            <Image src={crestLogo} alt="Crest International Schools logo" height={96} class="block h-12 w-auto" />
+            <p class="text-base font-bold text-muted">Case study: Crest International Schools</p>
+          </div>
+          <h1 class="h1 mt-2 max-w-[740px]">From paper and a locked computer lab to one school portal.</h1>
+          <p class="lead mt-6 max-w-[560px]">
+            Crest now runs student data, results, attendance and fees in one place, built around how the school already works. Staff use it from their phones.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <a href={site.whatsappBookingUrl} class="btn btn-primary">Book a free call <Arrow /></a>
+            <a href="#result" class="text-base font-bold">See what changed</a>
+          </div>
+          <p class="mt-4 text-base text-muted">
+            Opens WhatsApp.{' '}
+            <a href={site.calendlyUrl} target="_blank" rel="noopener" class="font-bold">Prefer a calendar? Pick a time.</a>
+          </p>
+        </div>
+        <div class="mx-auto w-full min-w-[260px] flex-[0_1_460px]">
+          <PhoneTilt shots={heroShots} />
+        </div>
+      </div>
+    </section>
+
+    <!-- At a glance -->
+    <section class="bg-tint" style="padding:48px var(--px)">
+      <dl class="wrap m-0 flex flex-wrap justify-between gap-x-12 gap-y-8">
+        {
+          glance.map((g) => (
+            <div class="min-w-0 flex-[1_1_200px] border-t-2 border-ink pt-4">
+              <dt class="text-base font-bold text-muted">{g.label}</dt>
+              <dd class="m-0 mt-2 text-xl font-bold leading-snug">{g.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <!-- The problem -->
+    <section class="band bg-white">
+      <div class="wrap flex flex-wrap gap-x-20 gap-y-12">
+        <div class="min-w-0 flex-[1_1_360px]">
+          <p class="eyebrow">The problem</p>
+          <h2 class="h2 mt-2 max-w-[460px]">Results lived on paper, and the system lived in one room</h2>
+        </div>
+        <div class="min-w-0 max-w-[600px] flex-[1_1_480px] text-lg text-muted">
+          <p>Crest International Schools recorded results on paper. They later moved to a system that only worked offline, from one computer lab, and the lab was locked most of the time. Results still had to be printed from it once they were done.</p>
+          <p class="mt-6">So a teacher who wanted to enter or check results had to wait for the lab, or fall back on paper. Finishing report sheets took up to a week after the last exam paper.</p>
+          <p class="mt-6">Nine of the 17 teachers we surveyed had lost results they entered when a computer crashed. <span class="text-base">(Teacher survey, December 2026.)</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we built -->
+    <section class="band bg-tint">
+      <div class="wrap">
+        <p class="eyebrow">What we built</p>
+        <h2 class="h2 mt-2 max-w-[720px]">One portal for how the school runs</h2>
+        <p class="lead mt-6 max-w-[600px]">
+          Results are only one part of it. The portal also handles student data, attendance and fees. We started from the school's own routines, not from a template, then refined it with feedback from the people using it.
+        </p>
+        <div class="mt-12 flex flex-wrap gap-x-8 gap-y-12">
+          {
+            modules.map((m) => (
+              <div class="min-w-0 max-w-[272px] flex-[1_1_240px]">
+                <Phone shots={m.shots} t={m.t} s={m.s} label={`${m.title} screens in the Crest portal`} />
+                <h3 class="mt-6 text-xl font-bold leading-snug">{m.title}</h3>
+                <p class="mt-2 max-w-[360px] text-base text-muted">{m.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- How we worked -->
+    <section class="band bg-ink text-white">
+      <div class="wrap flex flex-wrap gap-x-20 gap-y-12">
+        <div class="min-w-0 flex-[1_1_360px]">
+          <p class="eyebrow !text-mist">How we worked</p>
+          <h2 class="h2 mt-2 text-white">Built with the school, over nine months</h2>
+          <p class="lead mt-6 max-w-[440px] !text-mist">Teachers and admin told us what they needed. We built, they tried it, and we improved it.</p>
+        </div>
+        <ol class="m-0 flex min-w-0 flex-[1_1_480px] list-none flex-col p-0">
+          {
+            process.map((p) => (
+              <li class="border-t border-white/20 py-6">
+                <p class="text-2xl font-bold text-white">{p.title}</p>
+                <p class="mt-2 max-w-[480px] text-lg text-mist">{p.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- The result -->
+    <section id="result" class="band bg-white">
+      <div class="wrap">
+        <p class="eyebrow">The result</p>
+        <h2 class="h2 mt-2 max-w-[720px]">Faster report sheets, fewer mistakes, records found in seconds</h2>
+        <p class="mt-4 text-base text-muted">As reported by Crest's admin at the end of term, December 2026.</p>
+
+        <div class="mt-12 max-w-[960px]">
+          <div class="flex gap-6 pb-3 text-base font-bold text-muted" aria-hidden="true">
+            <p class="flex-[2_1_0]">&nbsp;</p>
+            <p class="flex-[1_1_0]">Before</p>
+            <p class="flex-[1_1_0]">Now</p>
+          </div>
+          {
+            beforeAfter.map((r) => (
+              <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-line py-6">
+                <p class="flex-[2_1_260px] text-xl font-bold leading-snug">{r.what}</p>
+                <p class="flex-[1_1_140px] text-xl leading-snug text-muted"><span class="sr-only">Before: </span>{r.before}</p>
+                <p class="flex-[1_1_140px] text-2xl font-bold"><span class="sr-only">Now: </span>{r.now}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <p class="mt-12 text-base font-bold text-muted">What the admin says changed most</p>
+        <ul class="m-0 mt-4 flex list-none flex-wrap gap-3 p-0">
+          {adminChanges.map((c) => <li class="rounded-full border border-edge bg-tint px-[18px] py-2.5 text-lg">{c}</li>)}
+        </ul>
+
+        <dl class="m-0 mt-12 flex flex-wrap gap-x-16 gap-y-8 border-t border-edge pt-8">
+          {
+            stats.map((x) => (
+              <div>
+                <dd class="m-0 text-[clamp(35px,5vw,44px)] font-bold leading-none">{x.n}</dd>
+                <dt class="mt-2 max-w-[160px] text-base text-muted">{x.label}</dt>
+              </div>
+            ))
+          }
+        </dl>
+
+        <figure class="m-0 mt-16 max-w-[760px] rounded-2xl border border-edge bg-tint p-6">
+          <blockquote class="m-0 text-xl font-bold leading-snug">&ldquo;{quote.text}&rdquo;</blockquote>
+          <figcaption class="mt-4 text-base text-muted">{quote.who}</figcaption>
+        </figure>
+
+        <!-- Teacher survey -->
+        <div class="mt-24 border-t border-edge pt-12">
+          <p class="eyebrow">Teacher survey</p>
+          <h3 class="mt-2 text-[clamp(28px,4vw,35px)] font-bold leading-tight tracking-[-0.01em]">What {survey.answered} teachers told us</h3>
+          <p class="mt-4 text-base text-muted">{survey.answered} of Crest's {survey.total} teachers answered this survey in December 2026.</p>
+
+          <dl class="m-0 mt-12 flex flex-wrap gap-x-16 gap-y-8">
+            {
+              survey.headline.map((h) => (
+                <div class="min-w-0 flex-[0_1_200px]">
+                  <dt class="text-[clamp(35px,5vw,44px)] font-bold leading-none">{h.n}</dt>
+                  <dd class="m-0 mt-2 text-base leading-normal text-muted">{h.label}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mt-6 max-w-[640px] text-sm text-muted">{survey.note}</p>
+
+          <p class="mt-16 text-base font-bold text-muted">What teachers like most</p>
+          <ul class="m-0 mt-2 max-w-[760px] list-none p-0">
+            {
+              survey.likes.map((b) => (
+                <li class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-edge py-4">
+                  <p class="flex-[1_1_220px] text-lg">{b.label}</p>
+                  <div class="flex flex-[2_1_220px] items-center gap-4">
+                    <div class="h-3 flex-1 overflow-hidden rounded-md bg-[#efeaf5]" role="presentation">
+                      <div class="h-full rounded-md bg-ink" style={`width:${Math.round((b.n / survey.answered) * 100)}%`}></div>
+                    </div>
+                    <p class="w-16 flex-none text-right text-base font-bold">{b.n} of {survey.answered}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+
+          <p class="mt-16 text-base font-bold text-muted">What teachers asked for next</p>
+          <p class="mt-2 max-w-[560px] text-lg text-muted">Their suggestions go on our list, and we keep improving the portal from them.</p>
+          <ul class="m-0 mt-6 flex max-w-[960px] list-none flex-wrap gap-x-16 p-0">
+            {survey.asks.map((a) => <li class="flex-[1_1_380px] border-t border-edge py-4 text-lg">{a}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <FinalCta
+    heading="Want this for your school or business?"
+    text="Book a free call. We will find the work you can stop doing by hand."
+    footerLinks={[
+      { label: 'Home', href: '/' },
+      { label: 'Our work', href: '/#work' },
+    ]}
+  />
+</Base>

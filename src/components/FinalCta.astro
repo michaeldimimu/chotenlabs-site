@@ -1,0 +1,43 @@
+---
+import logo from '../assets/logos/chotenlabs-light.svg';
+import mark from '../assets/logos/chotenlabs-mark.svg';
+import { site } from '../data/site';
+
+interface Props {
+  heading: string;
+  text: string;
+  /** Show the large faded logomark in the corner. */
+  showMark?: boolean;
+  footerLinks: { label: string; href: string }[];
+}
+const { heading, text, showMark = false, footerLinks } = Astro.props;
+---
+
+<section id="book" class="relative overflow-hidden bg-ink text-white" style="padding:calc(var(--sec) * 1.5) var(--px) var(--sec)">
+  {showMark && <img src={mark.src} alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-[60px] w-[520px] max-w-[70%] opacity-[.14]" />}
+  <div class="wrap relative">
+    <h2 class="h2 max-w-[900px] text-balance !text-[clamp(38px,5vw,55px)] !leading-[1.1] text-white">{heading}</h2>
+    <p class="lead mt-4 max-w-[560px] !text-mist">{text}</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href={site.whatsappBookingUrl} class="btn btn-light">
+        Book a free call
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+      <a href={site.calendlyUrl} target="_blank" rel="noopener" class="btn btn-outline-dark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+        Pick a time on the calendar
+      </a>
+      <p class="basis-full text-base text-mist">Book a free call opens WhatsApp.</p>
+    </div>
+    <div class="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-white/20 pt-8">
+      <div>
+        <img src={logo.src} alt="ChotenLabs" width="295" height="43" class="block h-7 w-auto" />
+        <p class="mt-2 text-sm text-mist">{site.legalName}, RC {site.rc}</p>
+      </div>
+      <ul class="m-0 flex list-none flex-wrap gap-x-8 gap-y-2 p-0">
+        {footerLinks.map((l) => <li><a href={l.href} class="text-base !text-white no-underline hover:underline">{l.label}</a></li>)}
+        <li><a href="/privacy" class="text-base !text-white no-underline hover:underline">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
