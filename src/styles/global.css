@@ -1,5 +1,5 @@
-@import 'tailwindcss';
-@import './phone.css';
+@import "tailwindcss";
+@import "./phone.css";
 
 /*
   Design tokens
@@ -9,7 +9,9 @@
   - Spacing follows an 8-point grid.
 */
 @theme {
-  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Red Hat Display", "Inter", system-ui, sans-serif;
 
   --color-brand: #652fad;
   --color-brand-hover: #572894;
@@ -64,7 +66,7 @@
   }
   body {
     font-family: var(--font-sans);
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.6;
     color: var(--color-ink);
     background: #fff;
@@ -75,6 +77,11 @@
   h3,
   p {
     margin: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
   }
   a {
     color: var(--color-brand);
@@ -122,7 +129,7 @@
     text-wrap: balance;
   }
   .lead {
-    font-size: 22px;
+    font-size: 18px;
     line-height: 1.5;
     color: var(--color-muted);
   }
@@ -137,11 +144,13 @@
     padding: 12px 28px;
     border-radius: 12px;
     font-weight: 700;
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.3;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.15s, color 0.15s;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
   }
   .btn-primary {
     background: var(--color-brand);
@@ -180,7 +189,7 @@
   .btn-sm {
     min-height: 44px;
     padding: 10px 20px;
-    font-size: 16px;
+    font-size: 14px;
   }
 }
 
@@ -188,4 +197,13 @@
   .nav-links {
     display: none !important;
   }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1;
 }

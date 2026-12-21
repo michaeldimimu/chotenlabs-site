@@ -16,7 +16,7 @@ const { heading, text, showMark = false, footerLinks } = Astro.props;
 <section id="book" class="relative overflow-hidden bg-ink text-white" style="padding:calc(var(--sec) * 1.5) var(--px) var(--sec)">
   {showMark && <img src={mark.src} alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-[60px] w-[520px] max-w-[70%] opacity-[.14]" />}
   <div class="wrap relative">
-    <h2 class="h2 max-w-[900px] text-balance !text-[clamp(38px,5vw,55px)] !leading-[1.1] text-white">{heading}</h2>
+    <h2 class="h2 max-w-[900px] text-balance !text-[clamp(38px,5vw,55px)] text-white">{heading}</h2>
     <p class="lead mt-4 max-w-[560px] !text-mist">{text}</p>
     <div class="mt-8 flex flex-wrap gap-4">
       <a href={site.whatsappBookingUrl} class="btn btn-light">

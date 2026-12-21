@@ -1,8 +1,9 @@
 ---
-import '@fontsource/dm-sans/latin-400.css';
-import '@fontsource/dm-sans/latin-700.css';
-import '../styles/global.css';
-import { site } from '../data/site';
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-700.css";
+import "@fontsource/red-hat-display/latin-700.css";
+import "../styles/global.css";
+import { site } from "../data/site";
 
 interface Props {
   title: string;
@@ -10,10 +11,10 @@ interface Props {
 }
 const { title, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('/og.png', Astro.site).href;
+const ogImage = new URL("/og.png", Astro.site).href;
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
+  "@context": "https://schema.org",
+  "@type": "Organization",
   name: site.name,
   legalName: site.legalName,
   url: Astro.site?.href,

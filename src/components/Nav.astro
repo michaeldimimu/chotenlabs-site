@@ -63,6 +63,8 @@ const links = [
     let scrollDirection = 0;
     let animationFramePending = false;
 
+    header.toggleAttribute("data-scrolled", window.scrollY > 0);
+
     const showHeader = () => {
       header.removeAttribute("data-hidden");
       accumulatedScroll = 0;
@@ -72,6 +74,8 @@ const links = [
     const updateHeader = () => {
       const currentScrollY = window.scrollY;
       const delta = currentScrollY - lastScrollY;
+
+      header.toggleAttribute("data-scrolled", currentScrollY > 0);
 
       if (currentScrollY <= header.offsetHeight) {
         showHeader();
@@ -112,10 +116,27 @@ const links = [
 
 <style is:global>
   .site-nav-header {
+    padding-top: 0px;
     position: sticky;
     top: 0;
     z-index: 40;
-    transition: transform 180ms ease;
+    backdrop-filter: blur(0);
+    -webkit-backdrop-filter: blur(0);
+    transition:
+      transform 180ms ease,
+      background-color 180ms ease,
+      backdrop-filter 180ms ease;
+    -webkit-transition:
+      transform 180ms ease,
+      background-color 180ms ease,
+      -webkit-backdrop-filter 180ms ease;
+  }
+
+  .site-nav-header[data-scrolled] {
+    background-color: rgb(242 240 246 / 80%);
+    border-bottom: 1px solid rgba(218, 201, 247, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .site-nav-header[data-hidden="true"] {
