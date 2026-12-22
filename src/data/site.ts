@@ -39,8 +39,8 @@ export const site = {
    * /public/intro.mp4), set src: '/intro.mp4' and add a poster image.
    */
   video: {
-    src: "",
-    poster: "",
+    src: "/hero.mp4",
+    poster: "/poster.jpg",
     caption: "Watch: 40 seconds with Michael",
   },
 };
